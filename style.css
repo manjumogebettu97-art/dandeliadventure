@@ -1,36 +1,43 @@
 /* ============================================================
-   VARIABLES — Ice White · Lime Green · Gold
+   VARIABLES — Snow White · Lime Green · Gold  (3-colour theme)
    ============================================================ */
 :root {
+  /* ── Lime Green ── */
   --lime:       #78c520;
   --lime-dk:    #5a9a14;
   --lime-md:    #64aa1a;
-  --lime-lt:    #eefad8;
-  --lime-xs:    #f6fded;
+  --lime-lt:    #f0fae0;
+  --lime-xs:    #f7fced;
 
+  /* ── Gold ── */
   --gold:       #c9960d;
   --gold-viv:   #e8ab0c;
   --gold-dk:    #a87a08;
   --gold-lt:    #fffbeb;
   --gold-xs:    #fdf6d4;
 
-  --ice:        #f5fdf0;
-  --ice-2:      #eaf8e0;
-  --ice-3:      #ddf2cc;
+  /* ── Snow White ── */
+  --snow:       #ffffff;
+  --snow-2:     #fafafa;
+  --snow-3:     #f4f4f4;
+  --ice:        var(--snow);
+  --ice-2:      var(--snow-2);
+  --ice-3:      var(--snow-3);
 
-  --text:       #192b0e;
-  --text-2:     #344f1e;
-  --text-3:     #4d6e34;
-  --muted:      #6e8c52;
-  --line:       #cde5b0;
-  --line-lt:    #e4f2d0;
+  /* ── Text — neutral dark (no green tint) ── */
+  --text:       #1a1a1a;
+  --text-2:     #333333;
+  --text-3:     #555555;
+  --muted:      #888888;
+  --line:       #e0e0e0;
+  --line-lt:    #eeeeee;
 
   --bg-card:    #ffffff;
-  --bg-page:    var(--ice);
+  --bg-page:    var(--snow);
 
-  --shadow-sm:   0 1px 4px rgba(20,50,5,0.07);
-  --shadow-card: 0 2px 14px rgba(20,50,5,0.08), 0 6px 24px rgba(20,50,5,0.05);
-  --shadow-hover:0 8px 36px rgba(20,50,5,0.13), 0 2px 12px rgba(120,197,32,0.14);
+  --shadow-sm:   0 1px 4px rgba(0,0,0,0.06);
+  --shadow-card: 0 2px 14px rgba(0,0,0,0.06), 0 6px 24px rgba(0,0,0,0.04);
+  --shadow-hover:0 8px 36px rgba(0,0,0,0.1), 0 2px 12px rgba(120,197,32,0.12);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
   --r-card: 18px;
@@ -49,12 +56,7 @@ body {
   font-family: "Plus Jakarta Sans", system-ui, sans-serif;
   line-height: 1.5;
   color: var(--text);
-  /* Radiant ice-white page background */
-  background:
-    radial-gradient(ellipse 70% 40% at 0% 0%,   rgba(120,197,32,0.13) 0%, transparent 60%),
-    radial-gradient(ellipse 55% 35% at 100% 4%,  rgba(201,150,13,0.12) 0%, transparent 55%),
-    radial-gradient(ellipse 60% 30% at 50% 100%, rgba(120,197,32,0.09) 0%, transparent 50%),
-    var(--ice);
+  background: var(--snow);
 }
 
 img { display: block; max-width: 100%; }
@@ -73,7 +75,7 @@ button { font: inherit; }
   transition: background 0.35s ease, box-shadow 0.35s ease;
 }
 .navbar.scrolled {
-  background: rgba(245,253,240,0.96);
+  background: rgba(255,255,255,0.96);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   box-shadow: var(--shadow-sm);
@@ -169,7 +171,7 @@ button { font: inherit; }
     height: 100dvh;
     flex-direction: column;
     gap: 0;
-    background: rgba(245,253,240,0.98);
+    background: rgba(255,255,255,0.98);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     box-shadow: -4px 0 24px rgba(20,50,5,0.12);
@@ -194,7 +196,7 @@ button { font: inherit; }
     position: fixed;
     inset: 0;
     right: 72vw;
-    background: rgba(5,15,2,0.35);
+    background: rgba(0,0,0,0.35);
     z-index: -1;
   }
 }
@@ -262,18 +264,16 @@ button { font: inherit; }
   transform: scale(1.35);
 }
 
-/* Radiant lime-gold tinted cinematic overlay */
+/* Cinematic overlay */
 .hero-overlay {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 80% 50% at 20% 30%,  rgba(78,140,15,0.28)  0%, transparent 55%),
-    radial-gradient(ellipse 60% 40% at 80% 70%,  rgba(180,130,8,0.22)  0%, transparent 50%),
     linear-gradient(
       to bottom,
-      rgba(8,22,3,0.22)  0%,
-      rgba(10,30,4,0.54) 40%,
-      rgba(7,20,2,0.75)  100%
+      rgba(0,0,0,0.18)  0%,
+      rgba(0,0,0,0.48) 40%,
+      rgba(0,0,0,0.72)  100%
     );
 }
 
@@ -368,8 +368,7 @@ button { font: inherit; }
    TRUST BAR
    ============================================================ */
 .trust-bar {
-  /* Radiant lime-to-gold strip */
-  background: linear-gradient(135deg, var(--lime-lt) 0%, var(--gold-xs) 100%);
+  background: var(--snow-2);
   border-bottom: 1px solid var(--line);
 }
 .trust-grid {
@@ -539,8 +538,7 @@ button { font: inherit; }
   display: flex;
   flex-direction: column;
   padding: 28px 30px;
-  /* subtle ice-white radiant inner bg */
-  background: linear-gradient(160deg, #ffffff 60%, var(--lime-xs) 100%);
+  background: #fff;
 }
 
 .card-location {
@@ -598,8 +596,7 @@ button { font: inherit; }
   margin-bottom: 16px;
   padding: 9px 14px;
   border-radius: 10px;
-  /* radiant lime-ice pill */
-  background: linear-gradient(135deg, var(--lime-lt), var(--ice));
+  background: var(--snow-2);
   border: 1px solid var(--line);
   color: var(--text-2);
   font-size: 0.7rem;
@@ -837,7 +834,7 @@ button { font: inherit; }
    FOOTER
    ============================================================ */
 .site-footer {
-  background: linear-gradient(160deg, #0a1804, #142a08 50%, #0f1f06);
+  background: linear-gradient(160deg, #111, #1a1a1a 50%, #0f0f0f);
   color: rgba(255,255,255,0.6);
   padding: 56px 0 0;
 }
@@ -1023,7 +1020,7 @@ button { font: inherit; }
    ============================================================ */
 .gallery-section {
   padding: clamp(48px, 7vw, 80px) 0 clamp(48px, 7vw, 72px);
-  background: linear-gradient(160deg, #0d1c07 0%, #142a08 55%, #0a1e04 100%);
+  background: linear-gradient(160deg, #111111 0%, #1a1a1a 55%, #0f0f0f 100%);
 }
 
 /* Center section head on dark background */
@@ -1082,7 +1079,7 @@ button { font: inherit; }
   overflow: hidden;
   width: 100%;
   height: clamp(240px, 38vw, 480px);
-  background: #0a1a08;
+  background: #111;
   box-shadow: 0 20px 60px rgba(0,0,0,0.55);
   cursor: pointer;
 }
@@ -1179,7 +1176,7 @@ button { font: inherit; }
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(10,25,4,0.35);
+  background: rgba(0,0,0,0.35);
   opacity: 0;
   transition: opacity 0.3s;
   pointer-events: none;
@@ -1251,7 +1248,7 @@ button { font: inherit; }
   position: fixed;
   inset: 0;
   z-index: 200;
-  background: rgba(5,15,2,0.94);
+  background: rgba(0,0,0,0.94);
   display: none;
   align-items: center;
   justify-content: center;
@@ -1306,7 +1303,7 @@ button { font: inherit; }
    ============================================================ */
 .about-section {
   padding: clamp(48px, 7vw, 80px) 0;
-  background: linear-gradient(135deg, var(--lime-lt) 0%, var(--gold-xs) 100%);
+  background: var(--snow-2);
 }
 .about-inner {
   display: grid;
@@ -1423,7 +1420,7 @@ button { font: inherit; }
   .package-image   { min-height: 220px; }
   .package-details {
     padding: 16px;
-    background: linear-gradient(180deg, #fff 50%, var(--lime-xs) 100%);
+    background: #fff;
   }
   .package-title   { font-size: 1.08rem; }
 
