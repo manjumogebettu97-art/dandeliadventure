@@ -411,14 +411,16 @@ button { font: inherit; }
 .cta-banner-btns a {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  height: 52px;
-  padding: 0 32px;
+  gap: 10px;
+  min-height: 64px;
+  height: auto;
+  padding: 12px 28px;
   border-radius: var(--r-btn);
   font-size: 1rem;
   font-weight: 700;
   text-decoration: none;
   transition: filter 0.2s, transform 0.2s;
+  box-sizing: border-box;
 }
 .cta-banner-btns a:hover {
   filter: brightness(1.08);
@@ -429,20 +431,18 @@ button { font: inherit; }
   color: #1a7a2e;
   box-shadow: 0 4px 16px rgba(0,0,0,0.15);
 }
-.cta-btn-call svg { width: 20px; height: 20px; }
+.cta-btn-call svg { width: 22px; height: 22px; flex-shrink: 0; }
 .cta-btn-wa {
   background: #25D366;
   color: #fff;
   box-shadow: 0 4px 16px rgba(37,211,102,0.4);
 }
-.cta-btn-wa svg { width: 20px; height: 20px; }
-.cta-btn-call-lg {
-  height: auto;
-  padding: 14px 32px;
+.cta-btn-wa svg { width: 22px; height: 22px; flex-shrink: 0; }
+.cta-banner-btns a.cta-btn-call-lg {
+  padding: 12px 28px;
   gap: 12px;
   flex-direction: row;
-  font-size: 1rem;
-  line-height: 1;
+  line-height: 1.2;
   box-shadow: 0 6px 24px rgba(0,0,0,0.2), 0 0 0 0 rgba(255,255,255,0.5);
   animation: callRingPulse 2.5s ease-in-out infinite;
 }
@@ -450,10 +450,10 @@ button { font: inherit; }
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 3px;
+  gap: 2px;
 }
-.cta-btn-call-lg strong { font-size: 1.15rem; letter-spacing: 0.01em; }
-.cta-btn-call-lg small  { font-size: 0.72rem; font-weight: 500; color: var(--lime-dk); opacity: 0.85; }
+.cta-btn-call-lg strong { font-size: 1.1rem; letter-spacing: 0.01em; line-height: 1.1; }
+.cta-btn-call-lg small  { font-size: 0.7rem; font-weight: 600; color: var(--lime-dk); opacity: 0.85; line-height: 1.1; }
 .cta-btn-call-lg svg    { width: 24px; height: 24px; flex-shrink: 0; }
 
 @keyframes callRingPulse {
@@ -1168,71 +1168,99 @@ button { font: inherit; }
 }
 
 /* ============================================================
-   FLOATING BUTTONS — fixed bottom bar 50/50
+   FLOATING BUTTONS — right edge, vertically centered, stacked
    ============================================================ */
 .float-btns {
   position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
   z-index: 95;
   display: flex;
-  flex-direction: row;
-  gap: 0;
-  transition: transform 0.35s ease;
-}
-.float-btns.is-scrolling {
-  transform: translateY(100%);
+  flex-direction: column;
+  gap: 12px;
 }
 
 .float-btn {
-  flex: 1;
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  width: 56px;
   height: 56px;
-  padding: 0 16px;
+  padding: 0;
   color: #fff;
-  font-size: 0.95rem;
+  font-size: 0;
   font-weight: 700;
   letter-spacing: 0.02em;
-  border-radius: 0;
-  box-shadow: 0 -2px 12px rgba(0,0,0,0.15);
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.35);
+  box-shadow:
+    0 8px 24px rgba(0,0,0,0.22),
+    inset 0 1px 0 rgba(255,255,255,0.4),
+    inset 0 -2px 6px rgba(0,0,0,0.12);
+  backdrop-filter: blur(12px) saturate(1.4);
+  -webkit-backdrop-filter: blur(12px) saturate(1.4);
   white-space: nowrap;
   text-decoration: none;
-  transition: filter 0.2s;
+  transition: filter 0.2s, transform 0.2s, box-shadow 0.3s ease;
+  overflow: hidden;
 }
-.float-btn:hover { filter: brightness(1.08); }
+.float-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(255,255,255,0.25) 0%, rgba(255,255,255,0) 55%);
+  pointer-events: none;
+}
+.float-btn:hover {
+  filter: brightness(1.08);
+  transform: scale(1.06);
+}
 
 .float-icon {
-  width: 22px;
-  height: 22px;
+  width: 26px;
+  height: 26px;
   flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.25));
 }
 
 .float-label {
-  font-size: 0.95rem;
-  font-weight: 700;
+  display: none;
 }
 
 .float-whatsapp {
-  background: #25D366;
-  border-right: 1px solid rgba(255,255,255,0.2);
+  background: linear-gradient(135deg, rgba(37,211,102,0.85), rgba(18,160,75,0.78));
   animation: floatPulse 3s ease-in-out infinite;
 }
 .float-call {
-  background: linear-gradient(135deg, #2a7d0e, #1a6a08);
+  background: linear-gradient(135deg, rgba(42,125,14,0.85), rgba(20,90,8,0.78));
   animation: floatCallPulse 2.8s ease-in-out infinite;
 }
 @keyframes floatCallPulse {
-  0%, 100% { box-shadow: 0 -2px 12px rgba(0,0,0,0.15); }
-  50%       { box-shadow: 0 -4px 24px rgba(42, 125, 14, 0.5); }
+  0%, 100% {
+    box-shadow:
+      0 8px 24px rgba(0,0,0,0.22),
+      inset 0 1px 0 rgba(255,255,255,0.4),
+      inset 0 -2px 6px rgba(0,0,0,0.12),
+      0 0 0 0 rgba(42,125,14,0.5);
+  }
+  50% {
+    box-shadow:
+      0 8px 24px rgba(0,0,0,0.22),
+      inset 0 1px 0 rgba(255,255,255,0.4),
+      inset 0 -2px 6px rgba(0,0,0,0.12),
+      0 0 0 14px rgba(42,125,14,0);
+  }
 }
 
 @media (max-width: 640px) {
-  .float-btn { height: 52px; font-size: 0.88rem; gap: 8px; }
-  .float-icon { width: 20px; height: 20px; }
+  .float-btns { right: 12px; gap: 10px; }
+  .float-btn { width: 50px; height: 50px; }
+  .float-icon { width: 22px; height: 22px; }
 }
 
 /* ============================================================
@@ -2810,6 +2838,7 @@ div.cta-banner a:hover {
 }
 .seo-track {
   display: flex;
+  align-items: stretch;
   transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
 }
@@ -2818,9 +2847,13 @@ div.cta-banner a:hover {
   min-width: 0;
   box-sizing: border-box;
   padding: 4px;
+  display: flex;
 }
 .seo-slide .seo-block {
-  height: 100%;
+  width: 100%;
+  min-height: 540px;
+  display: flex;
+  flex-direction: column;
 }
 .seo-nav-btn {
   position: absolute;
@@ -2882,7 +2915,18 @@ div.cta-banner a:hover {
   .seo-content-section { padding: 40px 0; }
   .seo-content-grid { gap: 28px; }
   .seo-block { padding: 24px 20px; }
-  .seo-nav-prev { left: -8px; }
-  .seo-nav-next { right: -8px; }
-  .seo-nav-btn { width: 40px; height: 40px; font-size: 1.3rem; }
+  .seo-slide .seo-block { min-height: 620px; }
+  .seo-nav-prev { left: 4px; }
+  .seo-nav-next { right: 4px; }
+  .seo-nav-btn {
+    width: 38px; height: 38px; font-size: 1.2rem;
+    background: rgba(255,255,255,0.95);
+    box-shadow: 0 4px 14px rgba(15,32,9,0.18);
+  }
+  .cta-banner-btns { flex-direction: column; gap: 12px; width: 100%; }
+  .cta-banner-btns a { width: 100%; justify-content: center; min-height: 60px; padding: 10px 20px; }
+  .cta-btn-call-lg span { align-items: center; }
+  .cta-btn-call-lg strong { font-size: 1.05rem; }
+  .cta-btn-call-lg small  { font-size: 0.68rem; }
+  .cta-badge { font-size: 0.72rem; padding: 4px 12px; }
 }

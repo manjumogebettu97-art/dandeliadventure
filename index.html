@@ -732,7 +732,6 @@
       <div class="intro-content ao ao-fade-up">
         <h2>Dandeli Resorts: Riverside Stays, Jungle Cottages &amp; Adventure Packages</h2>
         <p>Looking for the <strong>best Dandeli resorts</strong> for your next trip? Adventure First manages three handpicked resort properties in Dandeli, Karnataka: <a href="river-point.html"><strong>River Point</strong></a>, <a href="jungle-edge.html"><strong>Jungle Edge</strong></a>, and <a href="nadi-teera.html"><strong>Nadi Teera</strong></a>. Each located along the banks of the Kali River in the Western Ghats. Whether you are planning a weekend getaway from Bangalore, a honeymoon escape, a college trip, or a corporate retreat, our <strong>Dandeli resorts</strong> offer all-inclusive packages starting from just &#8377;1,400 per person.</p>
-        <div class="seo-block-body">
         <p>Our <strong>resorts in Dandeli</strong> stand out because every package includes accommodation, three meals a day, adventure activities, campfire evenings, and guided sightseeing to four top Dandeli attractions: Syntheri Rocks, Kavala Caves, Supa Dam, and Ulavi Temple. Choose from riverside commando tents and budget dorms at River Point, iconic A-frame jungle cottages at Jungle Edge, or family-friendly riverside cottages at Nadi Teera. With <strong>10+ years of experience</strong> and <strong>20,000+ happy guests</strong>, Adventure First is Dandeli's most trusted resort and tour operator.</p>
         <div class="intro-links">
           <a href="best-resorts-dandeli.html">Best Resorts in Dandeli</a>
@@ -742,8 +741,6 @@
           <a href="dandeli-resort-couples-families.html">Resorts for Couples &amp; Families</a>
           <a href="dandeli-budget-trip.html">Budget Trip Guide</a>
         </div>
-        </div>
-        <button class="read-more-btn" type="button" onclick="this.previousElementSibling.classList.toggle('is-expanded');this.classList.toggle('is-expanded');this.querySelector('span').textContent=this.classList.contains('is-expanded')?'Show Less':'Read More'"><span>Read More</span> <span class="arrow">&#9660;</span></button>
       </div>
     </div>
   </section>
@@ -2158,13 +2155,6 @@
     btt.addEventListener('click', function () {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
-    var floatBtns = document.querySelector('.float-btns');
-    var floatTimer = null;
-    window.addEventListener('scroll', function () {
-      floatBtns.classList.add('is-scrolling');
-      clearTimeout(floatTimer);
-      floatTimer = setTimeout(function () { floatBtns.classList.remove('is-scrolling'); }, 1000);
-    }, { passive: true });
 
     /* FAQ horizontal carousel */
     (function () {
